@@ -22,13 +22,13 @@ public class Calculation {
         double getHeigtM = heightCm / 100.0;
          return getHeigtM;
         }
-        public double bmiRaw(amount){
+        public double getbmiRaw(amount){
          double bmiRaw = weightKg / (heightM heightM); 
-         return getHeigtM;
+         return bmiRaw;
         }
-        public double getHeigtM(amount){
+        public double getbmiRounded(amount){
           double bmiRounded = Math.round(bmiRaw 100.0) / 100.0;
-         return getHeigtM;
+         return getbmiRounded;
         }
 
 }

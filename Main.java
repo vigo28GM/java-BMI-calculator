@@ -2,12 +2,12 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        
+
         int heightCm = -1;
         int weightKg = -1;
 
         Scanner scanner = new Scanner(System.in);
-
+        Calculation calculation = new Calculation();
         System.out.println("|===> ĶMI kalkulātors <===|");
 
         // ----- Height ---------------------------------------------------------
@@ -16,6 +16,7 @@ public class Main {
             if (scanner.hasNextInt()) {
                 heightCm = scanner.nextInt();
                 if (heightCm >= MIN_HEIGHT_CM && heightCm <= MAX_HEIGHT_CM) {
+                    calculation.getHeigtM(heightCm);
                     break;
                 } else {
                     System.out.printf(
@@ -34,6 +35,7 @@ public class Main {
             if (scanner.hasNextInt()) {
                 weightKg = scanner.nextInt();
                 if (weightKg >= MIN_WEIGHT_KG && weightKg <= MAX_WEIGHT_KG) {
+                    calculation.getbmiRaw(weightKg);
                     break;
                 } else {
                     System.out.printf(
@@ -46,10 +48,7 @@ public class Main {
             }
         }
 
-        // ----- Calculation ----------------------------------------------------
-        double heightM = heightCm / 100.0;                     // convert cm → m
-        double bmiRaw = weightKg / (heightM heightM);       // BMI formula
-        double bmiRounded = Math.round(bmiRaw 100.0) / 100.0; // two‑decimal rounding
+        
 
         // ----- Category -------------------------------------------------------
         String category;
