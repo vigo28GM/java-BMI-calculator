@@ -3,8 +3,10 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-        int heightCm = -1;
-        int weightKg = -1;
+    final int MIN_HEIGHT_CM = 50;   // 0.5 m
+    final int MAX_HEIGHT_CM = 250;  // 2.5 m
+    final int MIN_WEIGHT_KG = 10;   // very light
+    final int MAX_WEIGHT_KG = 300;  
 
         Scanner scanner = new Scanner(System.in);
         Calculation calculation = new Calculation();
@@ -14,7 +16,7 @@ public class Main {
         while (true) {
             System.out.print("Ievadiet augumu centimetros: ");
             if (scanner.hasNextInt()) {
-                heightCm = scanner.nextInt();
+              double heightCm = Double.parseDouble(scanner.nextLine());
                 if (heightCm >= MIN_HEIGHT_CM && heightCm <= MAX_HEIGHT_CM) {
                     calculation.getHeigtM(heightCm);
                     break;
@@ -33,7 +35,7 @@ public class Main {
         while (true) {
             System.out.print("Ievadiet masu kilogramos: ");
             if (scanner.hasNextInt()) {
-                weightKg = scanner.nextInt();
+               double weightKg = Double.parseDouble(scanner.nextLine());
                 if (weightKg >= MIN_WEIGHT_KG && weightKg <= MAX_WEIGHT_KG) {
                     calculation.getbmiRaw(weightKg);
                     break;
@@ -48,22 +50,25 @@ public class Main {
             }
         }
 
-        
+        // ----- Calculation ----------------------------------------------------
+    //    double heightM = heightCm / 100.0;                     // convert cm → m
+     //   double bmiRaw = weightKg / (heightM heightM);       // BMI formula
+     //   double bmiRounded = Math.round(bmiRaw 100.0) / 100.0; // two‑decimal rounding
 
         // ----- Category -------------------------------------------------------
         String category;
-        if (bmiRounded < 18.5) {
+        if (calculation.showbmiRounded() < 18.5) {
             category = "Nepietiekama ķermeņa masa";
-        } else if (bmiRounded < 25) {
+        } else if (calculation.showbmiRounded() < 25) {
             category = "Normāla ķermeņa masa";
-        } else if (bmiRounded < 30) {
+        } else if (calculation.showbmiRounded() < 30) {
             category = "Lieka ķermeņa masa";
         } else {
             category = "Aptaukošanās";
         }
 
         // ----- Output ---------------------------------------------------------
-        System.out.println("\nJūsu ĶMI: " + bmiRounded);
+        System.out.println("\nJūsu ĶMI: " + calculation.showbmiRounded());
         System.out.println("Kategorija: " + category);
 
         scanner.close();
