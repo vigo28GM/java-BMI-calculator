@@ -1,29 +1,36 @@
 public class Calculation {
-    public int heightM;
-    public int bmiRaw;
-    public int bmiRounded;
+    public double heightM;
+    public double bmiRaw;
+    public double bmiRounded;
 
 
         public Calculation(){
-            heightM = -1;
-            bmiRaw = -1;
-            bmiRounded = -1;
+          double  heightM = 0.0;
+           double bmiRaw = 0.0;
+           double bmiRounded = 0.0;
         }
         public double getHeigtM(double amount){
-        double heightM = amount / 100.0;
+        heightM = (amount / 100);
          return heightM;
         }
         public double getbmiRaw(double amount){
-        double bmiRaw = amount / (heightM * heightM); 
+         bmiRaw = (amount / (heightM * heightM)); 
          return bmiRaw;
         }
         public double getbmiRounded(double bmiRaw){
-          double bmiRounded = Math.round(bmiRaw * 100.0) / 100.0;
+         bmiRounded = (Math.round(bmiRaw * 100.0) / 100.0);
          return bmiRounded;
         }
 
         public double showbmiRounded(){
             return bmiRounded;
         }
+        
+        public double showgetHeigtM(){
+            return heightM;
+        }
 
+         public double showbmiRaw(){
+            return bmiRaw;
+        }
 }

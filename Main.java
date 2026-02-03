@@ -57,18 +57,18 @@ public class Main {
 
         // ----- Category -------------------------------------------------------
         String category;
-        if (calculation.showbmiRounded() < 18.5) {
+        if (calculation.showbmiRaw() < 18.5) {
             category = "Nepietiekama ķermeņa masa";
-        } else if (calculation.showbmiRounded() < 25) {
+        } else if (calculation.showbmiRaw() < 25) {
             category = "Normāla ķermeņa masa";
-        } else if (calculation.showbmiRounded() < 30) {
+        } else if (calculation.showbmiRaw() < 30) {
             category = "Lieka ķermeņa masa";
         } else {
             category = "Aptaukošanās";
         }
 
         // ----- Output ---------------------------------------------------------
-        System.out.println("\nJūsu ĶMI: " + calculation.showbmiRounded());
+        System.out.println("\nJūsu ĶMI: " + calculation.showbmiRaw());
         System.out.println("Kategorija: " + category);
 
         scanner.close();
