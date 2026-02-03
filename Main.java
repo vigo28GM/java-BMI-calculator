@@ -56,20 +56,11 @@ public class Main {
      //   double bmiRounded = Math.round(bmiRaw 100.0) / 100.0; // two‑decimal rounding
 
         // ----- Category -------------------------------------------------------
-        String category;
-        if (calculation.showbmiRaw() < 18.5) {
-            category = "Nepietiekama ķermeņa masa";
-        } else if (calculation.showbmiRaw() < 25) {
-            category = "Normāla ķermeņa masa";
-        } else if (calculation.showbmiRaw() < 30) {
-            category = "Lieka ķermeņa masa";
-        } else {
-            category = "Aptaukošanās";
-        }
-
+  
+      
         // ----- Output ---------------------------------------------------------
         System.out.println("\nJūsu ĶMI: " + calculation.showbmiRaw());
-        System.out.println("Kategorija: " + category);
+        System.out.println("Kategorija: " + calculation.showcategory());
 
         scanner.close();
     }
